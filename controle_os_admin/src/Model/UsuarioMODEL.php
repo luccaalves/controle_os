@@ -222,7 +222,6 @@ class UsuarioMODEL extends Conexao
         $sql->bindValue($i++, $vo->getNome());
         $sql->bindValue($i++, $vo->getEmail());
         $sql->bindValue($i++, $vo->getCPF());
-        $sql->bindValue($i++, $vo->getSenha());
         $sql->bindValue($i++, $vo->getTelefone());
         $sql->bindValue($i++, $vo->getId());
 

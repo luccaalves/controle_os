@@ -1,6 +1,13 @@
 //#region FUNÇÕES DA API
+// Raiz do projeto vista pelo navegador (ex.: http://localhost/controle_os),
+// calculada pela URL atual para funcionar em qualquer pasta ou host virtual.
+function BASE_URL_PROJETO() {
+  const caminho = window.location.pathname;
+  const pos = caminho.indexOf("/controle_os_funcionario/");
+  return window.location.origin + (pos >= 0 ? caminho.substring(0, pos) : "");
+}
 function BASE_URL_API() {
-    return "http://controle_os.test/controle_os_admin/src/resource/api/funcionario_api.php";
+    return BASE_URL_PROJETO() + "/controle_os_admin/src/resource/api/funcionario_api.php";
 }
 function HEADER_SEM_AUTENTICACAO() {
   const header = {
@@ -26,7 +33,7 @@ function CodigoSetorLogado() {
 //#endregion
 //#region FUNÇÕES GENERICAS FORMULARIO
 function BASE_URL_INTRANET() {
-  return "http://controle_os.test/controle_os_funcionario/src/view/";
+  return BASE_URL_PROJETO() + "/controle_os_funcionario/src/view/";
 }
 function RedirecionarPagina(page, segundos) {
   setTimeout(() => {

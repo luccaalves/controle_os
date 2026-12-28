@@ -8,7 +8,7 @@ namespace Src\Model;
     // Configurações do site
     define('HOST', '127.0.0.1'); //IP
     define('USER', 'root'); //usuario
-    define('PASS', 'root'); //Senha
+    define('PASS', ''); //Senha
     define('DB', 'db_controle_os'); //Banco
     /**
      * Conexao.class TIPO [Conexão]

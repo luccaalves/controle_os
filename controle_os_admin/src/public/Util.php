@@ -37,14 +37,14 @@ class Util
         self::IniciarSessao();
         unset($_SESSION['cod']);
         unset($_SESSION['nome']);
-        self::ChamarPagina('http://localhost/src/view/acesso/login');
+        self::ChamarPagina(URL_BASE . 'view/acesso/login');
     }
 
     public static function VerificarLogado()
     {
         self::IniciarSessao();
         if (!isset($_SESSION['cod']) || empty($_SESSION['cod'])) {
-            self::ChamarPagina('http://localhost/src/view/acesso/login');
+            self::ChamarPagina(URL_BASE . 'view/acesso/login');
         }
     }
 

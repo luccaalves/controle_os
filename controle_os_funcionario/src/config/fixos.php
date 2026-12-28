@@ -1,7 +1,7 @@
 <?php
 
 // Define o caminho absoluto para a raiz do projeto, utilizando o diretório raiz do servidor.
-define('PATH', $_SERVER['DOCUMENT_ROOT'] . '/controle_os_funcionario/src/');
+define('PATH', dirname(__DIR__) . '/');
 
 // Define a constante para a URL do script atual, sanitizando-a para evitar problemas de segurança.
 define('PAG_SELF', htmlspecialchars($_SERVER["PHP_SELF"]));

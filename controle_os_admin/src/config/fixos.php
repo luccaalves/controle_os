@@ -2,7 +2,14 @@
 // Variavel constante do PHP, para manter um valor fixo sempre (Padrão de Navegação do Ambiente da Aplicação)!
 // Vai ser um apontamento raiz de caminho para todas as paginas deste projeto!
 
-    define('PATH', $_SERVER['DOCUMENT_ROOT'] . '/controle_os_admin/src/');
+    define('PATH', dirname(__DIR__) . '/');
+
+// URL da pasta src vista pelo navegador (ex.: /controle_os/controle_os_admin/src/),
+// calculada a partir do DOCUMENT_ROOT para funcionar em qualquer pasta ou host virtual.
+$docRoot = rtrim(str_replace('\\', '/', (string) realpath($_SERVER['DOCUMENT_ROOT'] ?? '')), '/');
+$srcDir  = str_replace('\\', '/', (string) realpath(PATH));
+define('URL_BASE', ($docRoot !== '' ? substr($srcDir, strlen($docRoot)) : '') . '/');
+unset($docRoot, $srcDir);
 
 
 // $_SERVER['DOCUMENT_ROOT'] traz o caminho raiz de todo meu projeto!

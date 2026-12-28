@@ -178,8 +178,15 @@ function ValidarEmail(email1) {
     return retorno;
 }
 
+// Raiz do projeto vista pelo navegador (ex.: http://localhost/controle_os),
+// calculada pela URL atual para funcionar em qualquer pasta ou host virtual.
+function BASE_URL_PROJETO() {
+  const caminho = window.location.pathname;
+  const pos = caminho.indexOf("/controle_os_admin/");
+  return window.location.origin + (pos >= 0 ? caminho.substring(0, pos) : "");
+}
 function BASE_PATH() {
-    return "http://controle_os.test/controle_os_admin/src/view/admin/";
+    return BASE_URL_PROJETO() + "/controle_os_admin/src/view/admin/";
 }
 function RedirecionarPagina(url, segundos){
     setTimeout(()=>{

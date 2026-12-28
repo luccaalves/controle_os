@@ -60,7 +60,7 @@ class UsuarioCTRL
 
         $this->model->RegistrarLogAcesso(Util::DataHoraAtual(), $usuario['id']);
         Util::CriarSessao($usuario['id'], $usuario['nome_usuario']);
-        Util::ChamarPagina('/controle_os_admin/src/view/admin/inicial.adm');
+        Util::ChamarPagina(URL_BASE . 'view/admin/inicial.adm');
     }
     public function VerificarEmailDuplicadoCTRL(string $email): bool
     {
@@ -135,7 +135,6 @@ class UsuarioCTRL
 
             $vo->setErroFuncao(ALTERAR_USUARIO);
             $vo->setCodLogado($tem_sessao ? Util::UsuarioLogado() : $vo->getId());
-            $vo->setSenha(Util::CriptografarSenha($vo->getCPF()));
 
             return $this->model->AlterarUsuarioMODEL($vo);
         }

@@ -144,7 +144,6 @@ class USUARIO_SQL
                     nome_usuario = ?,
                     email_usuario = ?,
                     cpf_usuario = ?,
-                    senha_usuario = ?,
                     tel_usuario = ?
                 WHERE 
                     usu.id = ?';
